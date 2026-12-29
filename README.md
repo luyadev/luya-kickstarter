@@ -23,6 +23,8 @@ We have a made an absolut easy to understand *STEP-BY-STEP* Guide to install LUY
 + [Video Tutorials](https://luya.io/videos)
 + [How to upgrade current website](https://luya.io/guide/install-upgrade)
 
+Before first use, configure a private `request.cookieValidationKey` in your own untracked `configs/env.php`. Use the same random value on every web server for this installation. Keep cookie validation enabled. Disable remembered login until the admin module is on a fixed release. Never deploy a key from an example.
+
 ### Questions and Problems
 
 If you have any questions or problems, don't hesitate to create a [new issue](https://github.com/luyadev/luya/issues/new) on the project repository.
