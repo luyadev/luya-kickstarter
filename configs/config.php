@@ -3,7 +3,7 @@
 use luya\Config;
 
 // Yii turns every reported notice into an exception. On PHP 8.4 and newer the LUYA modules still cause deprecation notices.
-error_reporting(E_ALL & ~E_DEPRECATED);
+error_reporting(error_reporting() & ~E_DEPRECATED);
 
 $config = new Config('myproject', dirname(__DIR__), [
     'siteTitle' => 'My Project',

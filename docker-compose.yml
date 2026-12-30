@@ -24,7 +24,7 @@ services:
       - ./:/var/www/html
       - ./localphp.ini:/etc/php83/conf.d/zzz_custom.ini
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80" # only this computer, the debug toolbar and Gii are open
     healthcheck:
       disable: true
 volumes:

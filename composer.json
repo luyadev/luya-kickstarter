@@ -17,7 +17,8 @@
     },
     "scripts": {
         "post-create-project-cmd": [
-            "yii\\composer\\Installer::postCreateProject"
+            "yii\\composer\\Installer::postCreateProject",
+            "@php -r \"is_file('configs/cookie-key.php') || file_put_contents('configs/cookie-key.php', '<?php return ' . var_export(bin2hex(random_bytes(32)), true) . ';' . PHP_EOL);\""
         ]
     },
     "extra": {
@@ -33,9 +34,6 @@
                 {
                     "configs/env.php.dist": "configs/env.php"
                 }
-            ],
-            "generateCookieValidationKey": [
-                "configs/env.php"
             ]
         },
         "branch-alias": {

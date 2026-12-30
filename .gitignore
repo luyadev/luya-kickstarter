@@ -12,6 +12,7 @@ composer.phar
 # project config
 /configs/env-local-db.php
 /configs/env.php
+/configs/cookie-key.php
 
 # SASS & GULP
 /resources/.sass-cache

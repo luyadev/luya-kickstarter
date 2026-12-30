@@ -8,7 +8,7 @@
 [![Total Downloads](https://poser.pugx.org/luyadev/luya-kickstarter/downloads)](https://packagist.org/packages/luyadev/luya-kickstarter)
 [![License](https://poser.pugx.org/luyadev/luya-kickstarter/license)](https://packagist.org/packages/luyadev/luya-kickstarter)
 
-> **Attention:** This template uses Bootstrap 3. There is also a [Bootstrap 4 based kickstarter](https://github.com/luyadev/luya-kickstarter-bootstrap4), it is still on LUYA admin 5.
+> **Attention:** This template uses Bootstrap 3.
 
 [LUYA](https://github.com/luyadev/luya) is a [Yii 2 PHP Framework](https://github.com/yiisoft/yii2) wrapper which provides out of the box functions like an **administration interface**, a beautiful looking **content management system**, **payment** modules, **agency workflows** and other tools to develop your website pretty fast!
 
@@ -16,16 +16,16 @@
 
 ### Installation
 
-You need PHP 8.2 or newer, [Composer](https://getcomposer.org) and a MySQL database. This installs LUYA with admin 6 and CMS 5.
+You need PHP 8.2 or newer with `pdo_mysql`, [Composer](https://getcomposer.org) and an empty MySQL database. This installs LUYA with admin 6 and CMS 5.
 
 ```sh
 composer create-project luyadev/luya-kickstarter:^1.0
 cd luya-kickstarter
 ```
 
-Composer creates `configs/env.php` with a random `cookieValidationKey` for this installation. **Do not copy `configs/env.php.dist` over it.** The file is not in Git: create it on every other computer or server yourself, the comment in `configs/env.php.dist` tells you how to get a key.
+Composer creates two files which are not in Git: `configs/env.php` with the settings of this computer and `configs/cookie-key.php` with a random `cookieValidationKey`. If they are missing, after a `git clone` or with `--no-scripts`, run `composer run-script post-create-project-cmd`. Every installation needs its own key, all webservers of one installation need the same.
 
-Enter your database in the `LOCAL` part of `configs/config.php`, then run:
+Enter your database in `configs/env.php` (not in `configs/config.php`, that file is in Git), then run:
 
 ```sh
 ./vendor/bin/luya migrate
@@ -33,13 +33,13 @@ Enter your database in the `LOCAL` part of `configs/config.php`, then run:
 ./vendor/bin/luya admin/setup
 ```
 
-Point your webserver to the folder `public_html`. The administration is at `/admin`.
+Point your webserver to the folder `public_html` and let it send all addresses without a file to `index.php` (for Apache, `.htaccess` does it). The administration is at `/admin`.
 
-On a live website, `configs/env.php` must return `\luya\Config::ENV_PROD`. `ENV_LOCAL` opens the debug toolbar and the code generator Gii to everybody. `ENV_PROD` accepts HTTPS requests only.
+On a live website, `configs/env.php` must return `\luya\Config::ENV_PROD`, with the database of that server. `ENV_LOCAL` opens the debug toolbar and the code generator Gii to everybody. `ENV_PROD` accepts HTTPS requests only.
 
 #### Docker
 
-`docker-compose.yml` is for your own computer only, its passwords are public. The database in `configs/config.php` already fits.
+`docker-compose.yml` is for your own computer only, its passwords are public. The database in `configs/config.php` already fits. Wait until MySQL has started before you run `migrate`.
 
 ```sh
 docker compose up -d

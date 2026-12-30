@@ -18,5 +18,6 @@ class ApplicationTest extends ServerTestCase
     {
         $this->assertUrlIsOk('/');
         $this->assertUrlIsOk('admin/login');
+        $this->assertStringContainsString('login[email]', $this->createGetCurl('admin/login')->response);
     }
 }

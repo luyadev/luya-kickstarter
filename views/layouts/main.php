@@ -1,5 +1,6 @@
 <?php
 use app\assets\ResourcesAsset;
+use luya\helpers\Html;
 use luya\helpers\Url;
 use luya\cms\widgets\LangSwitcher;
 
@@ -17,7 +18,7 @@ $this->beginPage();
         <meta name="robots" content="index, follow" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title><?= $this->title; ?></title>
+        <title><?= Html::encode($this->title); ?></title>
         <?php $this->head() ?>
     </head>
     <body>
