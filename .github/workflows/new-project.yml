@@ -1,12 +1,7 @@
 name: New project
 
-# A security advisory can make Composer refuse the packages without any commit here, so this also runs every week.
-on:
-  push:
-  pull_request:
-  schedule:
-    - cron: '23 5 * * 1'
-  workflow_dispatch:
+# The published version is tested every week in luyadev/luya: GitHub switches off schedules in a quiet repository.
+on: [push, pull_request]
 
 permissions:
   contents: read
@@ -44,24 +39,19 @@ jobs:
           coverage: none
 
       - name: Checkout
-        if: github.event_name == 'push' || github.event_name == 'pull_request'
         uses: actions/checkout@v7
         with:
           path: kickstarter
 
       - name: Create a project from this commit
-        if: github.event_name == 'push' || github.event_name == 'pull_request'
         run: >
           composer create-project luyadev/luya-kickstarter project --no-interaction
           --repository='{"type":"path","url":"./kickstarter","options":{"symlink":false,"versions":{"luyadev/luya-kickstarter":"1.2.0"}}}'
 
-      - name: Create a project from Packagist, with the command of the guide
-        if: github.event_name != 'push' && github.event_name != 'pull_request'
-        run: composer create-project luyadev/luya-kickstarter:^1.0 project --no-interaction
-
       - name: The project has its own cookie validation key
         working-directory: project
-        run: grep -qE "'cookieValidationKey' => '.{32,}'" configs/env.php
+        run: |
+          php -r "exit(strlen(require 'configs/cookie-key.php') === 64 ? 0 : 1);"
 
       - name: Set up the database
         working-directory: project
