@@ -7,23 +7,53 @@
 [![LUYA](https://img.shields.io/badge/Powered%20by-LUYA-brightgreen.svg)](https://luya.io)
 [![Total Downloads](https://poser.pugx.org/luyadev/luya-kickstarter/downloads)](https://packagist.org/packages/luyadev/luya-kickstarter)
 [![License](https://poser.pugx.org/luyadev/luya-kickstarter/license)](https://packagist.org/packages/luyadev/luya-kickstarter)
-[![Slack Support](https://img.shields.io/badge/Slack-luyadev-yellowgreen.svg)](https://slack.luya.io/)
 
-> **Attention:** This template still uses Bootstrap 3. You can find a [newer Bootstrap 4 based kickstarter](https://github.com/luyadev/luya-kickstarter-bootstrap4) template.
+> **Attention:** This template uses Bootstrap 3. There is also a [Bootstrap 4 based kickstarter](https://github.com/luyadev/luya-kickstarter-bootstrap4), it is still on LUYA admin 5.
 
 [LUYA](https://github.com/luyadev/luya) is a [Yii 2 PHP Framework](https://github.com/yiisoft/yii2) wrapper which provides out of the box functions like an **administration interface**, a beautiful looking **content management system**, **payment** modules, **agency workflows** and other tools to develop your website pretty fast!
 
-![LUYA RC4 Admin](https://raw.githubusercontent.com/luyadev/luya/master/docs/guide/img/luya-rc4.png)
+![LUYA Admin](https://raw.githubusercontent.com/luyadev/luya-module-admin/master/luya_admin.png)
 
 ### Installation
 
-We have a made an absolut easy to understand *STEP-BY-STEP* Guide to install LUYA:
+You need PHP 8.2 or newer, [Composer](https://getcomposer.org) and a MySQL database. This installs LUYA with admin 6 and CMS 5.
 
-+ [How to install](https://luya.io/guide/install)
-+ [Video Tutorials](https://luya.io/videos)
-+ [How to upgrade current website](https://luya.io/guide/install-upgrade)
+```sh
+composer create-project luyadev/luya-kickstarter:^1.0
+cd luya-kickstarter
+```
 
-Before first use, configure a private `request.cookieValidationKey` in your own untracked `configs/env.php`. Use the same random value on every web server for this installation. Keep cookie validation enabled. Disable remembered login until the admin module is on a fixed release. Never deploy a key from an example.
+Composer creates `configs/env.php` with a random `cookieValidationKey` for this installation. **Do not copy `configs/env.php.dist` over it.** The file is not in Git: create it on every other computer or server yourself, the comment in `configs/env.php.dist` tells you how to get a key.
+
+Enter your database in the `LOCAL` part of `configs/config.php`, then run:
+
+```sh
+./vendor/bin/luya migrate
+./vendor/bin/luya import
+./vendor/bin/luya admin/setup
+```
+
+Point your webserver to the folder `public_html`. The administration is at `/admin`.
+
+On a live website, `configs/env.php` must return `\luya\Config::ENV_PROD`. `ENV_LOCAL` opens the debug toolbar and the code generator Gii to everybody. `ENV_PROD` accepts HTTPS requests only.
+
+#### Docker
+
+`docker-compose.yml` is for your own computer only, its passwords are public. The database in `configs/config.php` already fits.
+
+```sh
+docker compose up -d
+docker compose exec luya_web ./vendor/bin/luya migrate
+docker compose exec luya_web ./vendor/bin/luya import
+docker compose exec luya_web ./vendor/bin/luya admin/setup
+```
+
+Then open `http://localhost:8080`.
+
+#### More
+
++ [Guide: how to install](https://luya.io/guide/installation/)
++ [Guide: how to upgrade an existing website](https://luya.io/guide/installation/upgrade)
 
 ### Questions and Problems
 
@@ -36,4 +66,4 @@ If you have any questions or problems, don't hesitate to create a [new issue](ht
 
 We are always looking for people who share their thoughts, code and problems with us. Below the links to the contribution guides:
 
-[Help us building LUYA](https://luya.io/guide/luya-collaboration)
+[Help us building LUYA](https://luya.io/guide/dev/collaboration)
