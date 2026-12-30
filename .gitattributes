@@ -1,0 +1,3 @@
+# not part of a project created from the kickstarter
+/.gitattributes export-ignore
+/.github export-ignore
