@@ -23,7 +23,7 @@ composer create-project luyadev/luya-kickstarter:^1.0
 cd luya-kickstarter
 ```
 
-Composer creates two files which are not in Git: `configs/env.php` with the settings of this computer and `configs/cookie-key.php` with a random `cookieValidationKey`. If they are missing, after a `git clone` or with `--no-scripts`, run `composer run-script post-create-project-cmd`. Every installation needs its own key, all webservers of one installation need the same.
+Composer creates two files which are not in Git: `configs/env.php` with the settings of this computer and `configs/cookie-key.php` with a random `cookieValidationKey`. After a `git clone` or with `--no-scripts` they are missing: from the project root, run `composer install`, then `composer run-script post-create-project-cmd`. Every installation needs its own key, all webservers of one installation need the same.
 
 Enter your database in `configs/env.php` (not in `configs/config.php`, that file is in Git), then run:
 
