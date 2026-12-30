@@ -2,32 +2,34 @@
 
 use luya\Config;
 
+// Yii turns every reported notice into an exception. On PHP 8.4 and newer the LUYA modules still cause deprecation notices.
+error_reporting(E_ALL & ~E_DEPRECATED);
+
 $config = new Config('myproject', dirname(__DIR__), [
     'siteTitle' => 'My Project',
     'defaultRoute' => 'cms',
-    'ensureSecureConnection' => true,
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
     ],
     'modules' => [
-        // See all options: https://luya.io/api/luya-admin-Module
+        // See all admin CMS options: https://api.luya.io/luya-cms-admin-Module
+        'cmsadmin' => [
+            'class' => 'luya\cms\admin\Module',
+        ],
+        // See all frontend CMS options: https://api.luya.io/luya-cms-frontend-Module
+        'cms' => [
+            'class' => 'luya\cms\frontend\Module',
+            'contentCompression' => true, // compressing the cms output (removing white spaces and newlines)
+        ],
+        // See all options: https://api.luya.io/luya-admin-Module
         'admin' => [
             'class' => 'luya\admin\Module',
             'secureLogin' => false, // when enabling secure login, the mail component must be proper configured otherwise the auth token mail will not send.
             'strongPasswordPolicy' => false, // If enabled, the admin user passwords require strength input with special chars, lower, upper, digits and numbers
             'interfaceLanguage' => 'en', // Admin interface default language.
-            'autoBootstrapQueue' => true, // Enables the fake cronjob by default, read more about queue/scheduler: https://luya.io/guide/app-queue
+            'autoBootstrapQueue' => true, // Enables the fake cronjob by default, read more about queue/scheduler: https://luya.io/guide/app/queue
             'logoutOnUserIpChange' => true,
-        ],
-        // See all frontend CMS options: https://luya.io/api/luya-cms-frontend-Module
-        'cms' => [
-            'class' => 'luya\cms\frontend\Module',
-            'contentCompression' => true, // compressing the cms output (removing white spaces and newlines)
-        ],
-        // See all admin CMS options: https://luya.io/api/luya-cms-admin-Module
-        'cmsadmin' => [
-            'class' => 'luya\cms\admin\Module',
         ],
     ],
     'components' => [
@@ -36,7 +38,11 @@ $config = new Config('myproject', dirname(__DIR__), [
             'class' => 'yii\db\Connection',
             'charset' => 'utf8',
         ],
-        // https://luya.io/guide/luya-mail
+        // required by the CRUD export of the admin
+        'cache' => [
+            'class' => 'yii\caching\FileCache',
+        ],
+        // https://luya.io/guide/app/mail
         'mail' => [
             'isSMTP' => false,
             'from' => 'test@luya.io',
@@ -49,7 +55,7 @@ $config = new Config('myproject', dirname(__DIR__), [
          * hidden: (boolean) If this website is not multi lingual you can hide the composition, other whise you have to enable this.
          * default: (array) Contains the default setup for the current language, this must match your language system configuration.
          * 
-         * see https://luya.io/guide/concept-composition
+         * see https://luya.io/guide/concepts/composition
          */
         'composition' => [
             'hidden' => true, // no languages in your url (most case for pages which are not multi lingual)
@@ -111,13 +117,9 @@ $config->env(Config::ENV_PROD, function(Config $config) {
         'enableSchemaCache' => true,
         'schemaCacheDuration' => 0,
     ]);
-    // caching
-    $config->component('cache', [
-        'class' => 'yii\caching\FileCache'
-    ]);
-    
+
     $config->application([
-        'ensureSecureConnection' => true, // https://luya.io/guide/app-security
+        'ensureSecureConnection' => true, // https://luya.io/guide/app/security
     ]);
 });
 

@@ -7,6 +7,11 @@ html {
   min-height: 100%;
 }
 
+/* keeps the content clear of the footer */
+body {
+  margin-bottom: 80px;
+}
+
 nav .btn {
     list-style: none;
 }

@@ -4,15 +4,16 @@
     "type": "luya-kickstarter",
     "license":"MIT",
     "require": {
-        "luyadev/luya-module-admin" : "^4.0",
-        "luyadev/luya-module-cms" : "^4.0",
+        "php": ">=8.2",
+        "luyadev/luya-module-admin" : "^6.0",
+        "luyadev/luya-module-cms" : "^5.1",
         "luyadev/luya-bootstrap3" : "^1.0",
         "luyadev/luya-generic" : "^1.0"
     },
     "require-dev": {
         "yiisoft/yii2-gii" : "^2.0",
         "yiisoft/yii2-debug" : "^2.0",
-        "luyadev/luya-testsuite" : "^2.0"
+        "luyadev/luya-testsuite" : "^3.1"
     },
     "scripts": {
         "post-create-project-cmd": [
@@ -27,18 +28,23 @@
                     "public_html/storage": "0777",
                     "runtime" : "0777"
                 }
+            ],
+            "copyFiles": [
+                {
+                    "configs/env.php.dist": "configs/env.php"
+                }
+            ],
+            "generateCookieValidationKey": [
+                "configs/env.php"
             ]
         },
-        "asset-installer-paths": {
-            "bower-asset-library": "vendor/bower"
-        },
         "branch-alias": {
-            "dev-master": "1.0.x-dev"
+            "dev-master": "1.2.x-dev"
         }
     },
     "config": {
-        "fxp-asset": {
-            "enabled": false
+        "platform": {
+            "php": "8.2"
         },
         "allow-plugins": {
             "yiisoft/yii2-composer": true,

@@ -16,6 +16,7 @@ class ApplicationTest extends ServerTestCase
 
     public function testSites()
     {
-        $this->assertUrlHomepageIsOk();
+        $this->assertUrlIsOk('/');
+        $this->assertUrlIsOk('admin/login');
     }
 }
